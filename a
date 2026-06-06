@@ -1,0 +1,141 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.mavenproject3;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.HashSet;
+import java.util.LinkedList;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+
+/**
+ *
+ * @author nayan
+ * 
+ * 
+ * jlStudents = new JList<>(dlmStudents);
+ * jScrollPane = new JScrollPane(jlStudents);
+ * 
+ */
+public class ToDoApp extends JFrame implements ActionListener{
+    
+    HashSet<String> hsStudents;
+    LinkedList<String> llStudents;
+    JList<String> jlStudents;
+    DefaultListModel<String> dlmStudents;
+    
+    JButton addBtn, removeBtn, completeBtn, viewBtn;
+    JScrollPane jScrollPane;
+    JTextField textField;
+    
+    ToDoApp(){
+        hsStudents = new HashSet<>();  
+        dlmStudents = new DefaultListModel<>();
+        jlStudents = new JList<>(dlmStudents);
+        
+        setSize(600,500);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(null);
+        setTitle("Hash Set");
+        
+        addBtn = new JButton();
+        addBtn.setBounds(10,10,80,30);
+        addBtn.setText("Add");
+        addBtn.addActionListener(this);
+        add(addBtn);
+        
+        removeBtn = new JButton();
+        removeBtn.setBounds(100,10,80,30);
+        removeBtn.setText("Del");
+        removeBtn.addActionListener(this);
+        add(removeBtn);
+        
+        completeBtn = new JButton();
+        completeBtn.setBounds(190,10,100,30);
+        completeBtn.setText("Complete");
+        completeBtn.addActionListener(this);
+        add(completeBtn);
+        
+        viewBtn = new JButton();
+        viewBtn.setBounds(300,10,80,30);
+        viewBtn.setText("View");
+        viewBtn.addActionListener(this);
+        add(viewBtn);
+        
+        textField = new JTextField();
+        textField.setBounds(390,10,180,30);
+        add(textField);
+        
+        jScrollPane = new JScrollPane(jlStudents);
+        jScrollPane.setBounds(10,50,560,400);
+        add(jScrollPane);
+    }
+    
+    
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        
+        if (e.getSource() == addBtn){
+            String input = textField.getText().trim();
+            
+            if (!input.isEmpty()){
+                
+                boolean wasAdded = hsStudents.add(input);
+                
+                if (wasAdded) {
+                    dlmStudents.addElement(input);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Already Added");
+                }
+
+                textField.setText("");
+            }
+        } else if(e.getSource() == removeBtn){
+            int selectedIndex = jlStudents.getSelectedIndex();
+            if (selectedIndex != -1){
+                String textToRemove = dlmStudents.getElementAt(selectedIndex);
+                hsStudents.remove(textToRemove);
+                dlmStudents.remove(selectedIndex);
+            } else{
+                JOptionPane.showMessageDialog(this, "Select Item to Remove");
+            }
+        } else if (e.getSource() == completeBtn) {
+            int selectedIndex = jlStudents.getSelectedIndex();
+            if (selectedIndex != -1) {
+                String text = dlmStudents.getElementAt(selectedIndex);
+                if (text.endsWith(" (Completed)")) {
+                    JOptionPane.showMessageDialog(this, "Already Completed");
+                } else {
+                    String newText = text + " (Completed)";
+                    hsStudents.remove(text);
+                    hsStudents.add(newText);
+                    dlmStudents.set(selectedIndex, newText);
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Select Item to Complete");
+            }
+        } else if (e.getSource() == viewBtn) {
+            int selectedIndex = jlStudents.getSelectedIndex();
+            if (selectedIndex != -1) {
+                String text = dlmStudents.getElementAt(selectedIndex);
+                JOptionPane.showMessageDialog(this, "Task Details: " + text);
+            } else {
+                JOptionPane.showMessageDialog(this, "Select Item to View");
+            }
+        }
+      
+    }
+    
+    
+    
+}
